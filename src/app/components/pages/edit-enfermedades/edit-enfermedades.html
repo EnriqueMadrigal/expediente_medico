@@ -32,17 +32,15 @@
                   <thead>
                    <tr>
                     <th>Enfermedad</th>
-                    <th>Tipo</th>
                     <th>Fecha</th>
-                   <th>Action</th>
+                    <th>Action</th>
                 </tr>
                   </thead>
                   <tbody>
 
-                    @for (row of EnfermedadesCardioVascular(); track row.id) {
+                    @for (row of listadoEnfermedades; track row.id_enfermedad) {
                       <tr>
-                     <td>{{ row.id_enfermedad }}</td>
-                      <td>{{ row.id_tipo_enfermedad }}</td>
+                     <td>{{ row.nombre_enfermedad }}</td>
                      <td>{{ row.fecha }}</td>
                      <td class="text-nowrap">
                     <a class="deco-none" [routerLink]="['/editPaciente', 1]" routerLinkActive="active"><i class="fas fa-pen" style="color: green;"></i></a>

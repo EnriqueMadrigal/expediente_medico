@@ -11,6 +11,7 @@ import { ComponentsTextService } from '../../../services/componentsText.service'
 import { ComponentsText } from '../../../models/ComponentsText';
 import { Location } from '@angular/common';
 import { Enfermedad } from '../../../models/Enfermedad';
+import { EnfermedadService } from '../../../services/enfermedad.service';
 
 
 @Component({
@@ -61,7 +62,8 @@ constructor(private router: Router,
     private componentsTextService : ComponentsTextService,
     private auth: AuthService,
     private location: Location,
-    private route: ActivatedRoute) {
+    private route: ActivatedRoute,
+    private enfermedadService: EnfermedadService) {
     this.authService = auth;
    }
 
@@ -164,6 +166,7 @@ onSubmit(): void {
       datosEnfermedad.id = Number(this.enfermedadForm.get('id')?.value) || 0;
       datosEnfermedad.id_paciente = Number(this.id);
       console.log('Datos a enviar:', datosEnfermedad );
+      this.RegisterNewEnfermedad(datosEnfermedad);
      
 
 }
@@ -171,6 +174,53 @@ onSubmit(): void {
 clickCancel(){
       this.location.back();
 }
+
+private RegisterNewEnfermedad(datosEnfermedad: Enfermedad) {
+
+    this.enfermedadService.register(datosEnfermedad)
+           .subscribe({
+              next: (data: ResponseData) => {
+                this.isLoading = false;
+              console.log('Success payload:', data);
+                if (data.error) {
+                     this.showAlert(data.message);
+                }
+                else {
+                  //this.router.navigate(['/listadopacientes']);
+                  this.location.back();
+                }
+
+              
+        },
+        error: (error: HttpErrorResponse) => {
+          this.isLoading = false;
+           const errorMessage = error.error?.message || error.message || 'An unknown error occurred';
+          if (error.status === 401) {
+            this.showAlert('Unauthorized! Token might be expired.');
+            console.error('Unauthorized! Token might be expired.');
+            // Add your logout or redirection logic here
+          } 
+          else if (error.status === 404) {
+            this.showAlert('Error al registar la información');
+            console.error('404.');
+            // Add your logout or redirection logic here
+          }
+          else {
+            console.error(`Other error occurred: ${error}`);
+            this.showAlert(`Other error occurred: ${error.status} ${errorMessage}`);
+          }
+        }
+      });
+  
+
+    
+  }
+
+
+async showAlert(message: string) {
+    await this.alerts.error(message, 'Error');
+    // Continue flow after it closes
+  }
 
 
 
