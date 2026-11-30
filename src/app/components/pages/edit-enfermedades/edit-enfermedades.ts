@@ -15,12 +15,9 @@ import { Enfermedad } from '../../../models/Enfermedad';
 import { RouterLink } from '@angular/router';
 import { EnfermedadService } from '../../../services/enfermedad.service';
 import { SimpleData } from '../../../models/SimpleData';
-
-interface ListadoEnfermedades {
-    id_enfermedad: number;
-    nombre_enfermedad: string;
-    fecha: Date | string;
-  }
+import { ListadoEnfermedades } from '../../../models/ListadoEnfermedades';
+import { TiposEnfermedadService } from '../../../services/tiposenfermedad.service';
+import { TiposEnfermedades } from '../../../models/TiposEnfermedades';
 
 
 
@@ -46,7 +43,8 @@ authService: any;
 
     componentText1 = signal<ComponentsText[]>([]);
   nombreEnfermedades: SimpleData[] = [];
-  listadoEnfermedades: ListadoEnfermedades[] = [];
+  listadoEnfermedades = signal<ListadoEnfermedades[]>([]);
+  tiposEnfermedades = signal<TiposEnfermedades[]>([]);
 
 
 
@@ -57,6 +55,7 @@ constructor(private router: Router,
     private auth: AuthService,
     private location: Location,
     private enfermedadesService: EnfermedadService,
+    private tiposEnfermedadesService: TiposEnfermedadService,
     private route: ActivatedRoute) {
     this.authService = auth;
    }
@@ -77,18 +76,19 @@ this.userId = this.auth.getUserId() ?? "0";
      
      //this.safeCallComponents(this.componentText1,"18"); // Enfermedades
      this.safeCall();
+     this.safeCall2();
 }
 
 async safeCall() {
    
 
-      this.enfermedadesService.getEnfermedades(this.id).subscribe({
+      this.enfermedadesService.getListadoEnfermedades(this.id).subscribe({
         next: (data) => {
            //this.pacientes = [...this.pacientes, data];   
-                    this.EnfermedadesCardioVascular.update(currentItems => data);   
+                    this.listadoEnfermedades.update(currentItems => data);   
           
           console.log(this.EnfermedadesCardioVascular);
-          this.listaEnfermedades();
+          
 
         },
         error: (err) => {
@@ -101,6 +101,31 @@ async safeCall() {
 
   
 }
+
+
+async safeCall2() {
+   
+
+      this.tiposEnfermedadesService.getEnfermedades().subscribe({
+        next: (data) => {
+           //this.pacientes = [...this.pacientes, data];   
+                    this.tiposEnfermedades.update(currentItems => data);   
+          
+          console.log(this.tiposEnfermedades);
+          
+
+        },
+        error: (err) => {
+          console.error("Error Tipo Enfermedades");
+        }
+
+      });
+
+    //const data = await firstValueFrom(this.pacienteService.getPacientes()); 
+
+  
+}
+
 
 
 async safeCallComponents(arraySignal: WritableSignal<ComponentsText[]>, id: string) {
@@ -129,17 +154,6 @@ async safeCallComponents(arraySignal: WritableSignal<ComponentsText[]>, id: stri
   
 }
 
-
-listaEnfermedades() {
-  for(const object of this.EnfermedadesCardioVascular()) {
-    this.listadoEnfermedades.push({
-      id_enfermedad: object.id,
-      nombre_enfermedad: "nombre",
-      fecha: object.fecha
-
-    })
-  }
-}
 
 clickDelete(id: number) {
  

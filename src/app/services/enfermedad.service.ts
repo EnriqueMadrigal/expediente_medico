@@ -4,6 +4,7 @@ import { tap } from 'rxjs';
 import {Enfermedad} from '../models/Enfermedad';
 import { Observable } from 'rxjs';
 import { ResponseData } from '../models/ResponseData';
+import { ListadoEnfermedades } from '../models/ListadoEnfermedades';
 
 @Injectable({
     providedIn: 'root'
@@ -74,6 +75,9 @@ const httpOptions = {
         return this.http.get<Enfermedad[]>(this.EnfermedadUrl + id, {});
     }
 
+  public getListadoEnfermedades(id: string): Observable<ListadoEnfermedades[]> {
+        return this.http.get<ListadoEnfermedades[]>(this.EnfermedadUrl + id, {});
+    }
 
 
      public deleteEnfermedad(id: string): Observable<ResponseData> {

@@ -32,18 +32,20 @@
                   <thead>
                    <tr>
                     <th>Enfermedad</th>
+                    <th>Tipo</th>
                     <th>Fecha</th>
                     <th>Action</th>
                 </tr>
                   </thead>
                   <tbody>
 
-                    @for (row of listadoEnfermedades; track row.id_enfermedad) {
+                    @for (row of listadoEnfermedades(); track row.id_enfermedad) {
                       <tr>
-                     <td>{{ row.nombre_enfermedad }}</td>
+                     <td>{{ row.nombreEnfermedad }}</td>
+                     <td>{{ row.nombreTipo }}</td>
                      <td>{{ row.fecha }}</td>
                      <td class="text-nowrap">
-                    <a class="deco-none" [routerLink]="['/editPaciente', 1]" routerLinkActive="active"><i class="fas fa-pen" style="color: green;"></i></a>
+                    <a class="deco-none" [routerLink]="['/editPaciente', 1]" routerLinkActive="active"><i class="fas fa-eye" style="color: blue;"></i></a>
                    <button type=button class="btn deco-none"  (click)="clickDelete(1)"><i class="fas fa-trash" style="color: red;"></i></button>
                   </td>
            
