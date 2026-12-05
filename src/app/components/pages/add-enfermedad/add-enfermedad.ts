@@ -12,6 +12,8 @@ import { ComponentsText } from '../../../models/ComponentsText';
 import { Location } from '@angular/common';
 import { Enfermedad } from '../../../models/Enfermedad';
 import { EnfermedadService } from '../../../services/enfermedad.service';
+import { TiposEnfermedadService } from '../../../services/tiposenfermedad.service';
+import { TiposEnfermedades } from '../../../models/TiposEnfermedades';
 
 
 @Component({
@@ -40,6 +42,7 @@ authService: any;
     componentText7 = signal<ComponentsText[]>([]);
 
     tipoEnfermedad = signal<ComponentsText[]>([]);
+    tiposEnfermedades= signal<TiposEnfermedades[]>([]);
 
     currentEnfermedad: Enfermedad = {
         id: 0,
@@ -63,7 +66,8 @@ constructor(private router: Router,
     private auth: AuthService,
     private location: Location,
     private route: ActivatedRoute,
-    private enfermedadService: EnfermedadService) {
+    private enfermedadService: EnfermedadService,
+    private tiposEnfermedadService: TiposEnfermedadService) {
     this.authService = auth;
    }
 
@@ -75,7 +79,8 @@ ngOnInit(): void {
  this.userId = this.auth.getUserId() ?? "0";
      //const id = this.route.snapshot.paramMap.get('id') ?? "";
      this.id = this.route.snapshot.paramMap.get('id') ?? "";
-    
+    this.safeCallEnfermedades();
+
     this.safeCallComponents(this.componentText1,"12"); // Cardio
     this.safeCallComponents(this.componentText2,"13"); //Metabolica
     this.safeCallComponents(this.componentText3,"14"); //Respiratoria
@@ -114,6 +119,35 @@ async safeCallComponents(arraySignal: WritableSignal<ComponentsText[]>, id: stri
   
 }
 
+async safeCallEnfermedades() {
+   
+
+      this.tiposEnfermedadService.getEnfermedades().subscribe({
+        next: (data) => {
+                    //this.pacientes = [...this.pacientes, data];   
+          //this.componentText1.update(currentItems => data);   
+          this.tiposEnfermedades.update(currentItems => data);   
+          //arraySignal.update(() => [...data]);
+          
+          console.log(this.componentText1);
+          console.log(data);
+
+        },
+        error: (err) => {
+          console.error("Error reading Sexos");
+          return [];
+        }
+
+      });
+
+    //const data = await firstValueFrom(this.pacienteService.getPacientes()); 
+
+  
+}
+
+
+
+
 initForm(): void {
 
 this.enfermedadForm = new FormGroup({
@@ -137,8 +171,31 @@ onEnfermedadChange(event: Event): void {
   const select = event.target as HTMLSelectElement;
   const idTipoEnfermedad = Number(select.value);
 
-  console.log(idTipoEnfermedad);
+    this.tipoEnfermedad.set([]);
+   const itemsToAdd: ComponentsText[] = [];
 
+  for(let i = 0; i < this.tiposEnfermedades().length; i++) {
+    if (this.tiposEnfermedades()[i].id_enfermedad === idTipoEnfermedad) {
+
+        let newItem: ComponentsText = {
+            Id: this.tiposEnfermedades()[i].id_tipo_enfermedad,
+            valueId: this.tiposEnfermedades()[i].id_tipo_enfermedad,
+            textValue: this.tiposEnfermedades()[i].textValue
+        };
+        console.log("New Item to add:", newItem);
+        itemsToAdd.push(newItem);
+        
+
+         // this.enfermedadForm.patchValue({ id_tipo_enfermedad: idTipoEnfermedad });
+    }
+  } 
+ this.tipoEnfermedad.update(() => itemsToAdd);
+  //this.tipoEnfermedad.update(currentItems => [...currentItems, ...itemsToAdd]);
+
+
+
+  console.log(idTipoEnfermedad);
+/*
   if (idTipoEnfermedad === 1) { 
     this.tipoEnfermedad.update(() => this.componentText1());
   }
@@ -154,7 +211,7 @@ onEnfermedadChange(event: Event): void {
   else if (idTipoEnfermedad === 5) {
     this.tipoEnfermedad.update(() => this.componentText5());
   }
- 
+ */
 
 }
 
