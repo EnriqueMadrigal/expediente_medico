@@ -1,0 +1,142 @@
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <div class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1 class="m-0">GINECOOBSTÉTRICOS</h1>
+          </div><!-- /.col -->
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-right">
+              <li class="breadcrumb-item"><a href="#">Home</a></li>
+            </ol>
+          </div><!-- /.col -->
+        </div><!-- /.row -->
+      </div><!-- /.container-fluid -->
+    </div>
+    <!-- /.content-header -->
+
+<div class="card-body">
+
+     <form [formGroup]="obsForm" (ngSubmit)="onSubmit()">
+
+         <div class="row g-3 mb-4">
+
+          <div class="col-md-2">
+            <label class="form-label">Menarca:</label>
+            <input type="number" class="form-control" formControlName="menarca">
+          </div>    
+
+          <div class="col-md-2">
+            <label class="form-label">FUM:</label>
+            <input type="date" class="form-control" formControlName="fum">
+          </div>
+
+           <div class="col-md-2">
+            <label class="form-label">Ciclo: </label><br/>
+            <select class="form-select" formControlName="id_ciclo">
+               @for (item of componentText1(); track item.valueId) {
+              <option [value]="item.valueId">{{ item.textValue }}</option>
+                    } 
+            </select>
+          </div>
+
+        </div>
+
+        <div class="row g-3 mb-4">
+ 
+            <div class="col-md-2">
+    <label class="form-label">¿Embarazo actual?</label>
+     
+    <input
+         class="form-control"
+      formControlName="embarazo_actual"
+      type="checkbox"
+      style ="width: 20% !important; height: 50% !important;"
+      data-onlabel="Sí"
+      data-offlabel="No"
+      data-size="sm"
+      data-onstyle="success"
+      data-offstyle="danger" checked>
+        </div>
+
+          <div class="col-md-2">
+            <label class="form-label">Fecha probable de parto:</label>
+            <input type="date" class="form-control" formControlName="fecha_probable_parto">
+          </div>
+
+
+
+        </div>
+
+         <div class="row g-3 mb-4">
+ 
+            <div class="col-md-2">
+                <label class="form-label">Antecedentes obstétricos</label>
+            </div>
+         </div>
+
+         <div class="row g-3 mb-4">
+            <div class="col-md-1">
+            <label class="form-label">Gestas:</label>
+            <input type="number" class="form-control" formControlName="gestas">
+            </div>    
+
+            <div class="col-md-1">
+            <label class="form-label">Partos:</label>
+            <input type="number" class="form-control" formControlName="partos">
+            </div>    
+
+            <div class="col-md-1">
+            <label class="form-label">Cesáreas:</label>
+            <input type="number" class="form-control" formControlName="cesareas">
+            </div>    
+
+            <div class="col-md-1">
+            <label class="form-label">Abortos:</label>
+            <input type="number" class="form-control" formControlName="abortos">
+            </div>    
+
+
+
+         </div>
+
+
+         <div class="row g-3 mb-4">
+             <div class="col-md-2">
+    <label class="form-label">Planificación familiar</label>
+     
+    <input
+         class="form-control"
+      formControlName="planificacion_familiar"
+      type="checkbox"
+      style ="width: 20% !important; height: 50% !important;"
+      data-onlabel="Sí"
+      data-offlabel="No"
+      data-size="sm"
+      data-onstyle="success"
+      data-offstyle="danger" checked>
+        </div>
+
+         <div class="col-md-2">
+            <label class="form-label">Método anticonceptivo: </label><br/>
+            <select class="form-select" formControlName="id_metodo_anticonceptivo">
+               @for (item of componentText2(); track item.valueId) {
+              <option [value]="item.valueId">{{ item.textValue }}</option>
+                    } 
+            </select>
+          </div>
+
+
+
+         </div>
+ 
+
+     </form>
+
+
+</div>
+
+
+</div>
+

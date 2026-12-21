@@ -85,6 +85,9 @@ editEnfermedades(): void {
  this.router.navigate(['/editEnfermedades/'+ this.id]);
 }
 
+editObstetricos(): void {
+ this.router.navigate(['/editObstetricos/'+ this.id]);
+}
 
 
 

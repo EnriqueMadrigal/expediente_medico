@@ -13,7 +13,8 @@ import { EditHeredoFamiliares } from './components/pages/edit-heredo-familiares/
 import { EditAntecedentesPersonales } from './components/pages/edit-antecedentes-personales/edit-antecedentes-personales';
 import { EditTraumatismo } from './components/pages/edit-traumatismo/edit-traumatismo';
 import { EditEnfermedades } from './components/pages/edit-enfermedades/edit-enfermedades';
-import {AddEnfermedad} from './components/pages/add-enfermedad/add-enfermedad';
+import { AddEnfermedad } from './components/pages/add-enfermedad/add-enfermedad';
+import { EditObstetricos } from './components/pages/edit-obstetricos/edit-obstetricos';
 
 export const routes: Routes = [
 {
@@ -93,8 +94,15 @@ export const routes: Routes = [
     component:AddEnfermedad,
     canActivate: [authGuard],
     data: {roles: ['1','2']}
-}
-,
+},
+{
+    path:'editObstetricos/:id',
+    component:EditObstetricos,
+    canActivate: [authGuard],
+    data: {roles: ['1','2']}
+},
+
+
 {
     path:'**',
     redirectTo: 'dashboard',
