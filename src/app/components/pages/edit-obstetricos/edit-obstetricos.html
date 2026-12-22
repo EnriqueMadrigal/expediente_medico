@@ -130,7 +130,81 @@
 
 
          </div>
- 
+
+
+          <div class="row g-3 mb-4">
+          <div class="col-md-2">
+            <label class="form-label">Fecha del último Papanicolaou:</label>
+            <input type="date" class="form-control" formControlName="fecha_ultimo_papanicolau">
+          </div>
+
+           <div class="col-md-3">
+            <label class="form-label">Resultado:</label>
+            <input type="text" class="form-control" formControlName="resultado_ultimo_papanicolau">
+          </div>
+
+          </div>
+
+           <div class="row g-3 mb-4">
+          <div class="col-md-2">
+            <label class="form-label">Fecha de la última Mamografia:</label>
+            <input type="date" class="form-control" formControlName="fecha_ultima_mastografia">
+          </div>
+
+           <div class="col-md-3">
+            <label class="form-label">Resultado:</label>
+            <input type="text" class="form-control" formControlName="resultado_ultima_mastografia">
+          </div>
+
+          </div>
+
+
+           <div class="row g-3 mb-4">
+          <div class="col-md-2">
+            <label class="form-label">Fecha del último Ultrasonido:</label>
+            <input type="date" class="form-control" formControlName="fecha_ultimo_ultrasonido">
+          </div>
+
+           <div class="col-md-3">
+            <label class="form-label">Resultado:</label>
+            <input type="text" class="form-control" formControlName="resultado_ultimo_ultrasonido">
+          </div>
+
+          </div>
+
+           <div class="row g-3 mb-4">
+          <div class="col-md-2">
+            <label class="form-label">fecha_ultima_biopsia:</label>
+            <input type="date" class="form-control" formControlName="fecha_ultimo_ultrasonido">
+          </div>
+
+           <div class="col-md-3">
+            <label class="form-label">Resultado:</label>
+            <input type="text" class="form-control" formControlName="resultado_ultima_biopsia">
+          </div>
+
+          </div>
+
+          <div class="row g-3 mb-4">
+          <div class="col-md-3">
+          <textarea placeholder="observaciones" formControlName="observaciones" cols="60" rows="3" required></textarea>
+          </div>
+          </div>
+
+                     <div class="row g-3 mb-4">
+<div class="col-md-6">
+
+      <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+          <button type="button" class="btn btn-secondary me-md-2" (click)="clickCancel()">Cancelar</button>
+          &nbsp;&nbsp;&nbsp;
+          <button type="submit" class="btn btn-primary">
+            Guardar
+            <span class="spinner-border spinner-border-sm" aria-hidden="true" [hidden]="!isLoading"></span> 
+          </button>
+        </div>
+    </div>
+    </div>
+
 
      </form>
 

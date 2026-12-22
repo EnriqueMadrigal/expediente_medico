@@ -10,6 +10,7 @@ import { ResponseData } from '../../../models/ResponseData';
 import { ComponentsTextService } from '../../../services/componentsText.service';
 import { ComponentsText } from '../../../models/ComponentsText';
 import { Obstretico } from '../../../models/Obstretico';
+import { Location } from '@angular/common';
 
 
 
@@ -35,10 +36,10 @@ authService: any;
     id: 0,
     id_paciente: 0,
     menarca: 0,
-    fum: new Date(),
+    fum: '',
     id_ciclo: 0,
     embarazo_actual: false,
-    fecha_probable_parto: new Date(),
+    fecha_probable_parto: '',
     gestas: 0,
     partos: 0,
     cesareas: 0,
@@ -46,17 +47,17 @@ authService: any;
     planificacion_familiar: false,
     id_metodo_anticonceptivo: 0,
     otro: '',
-    fecha_ultimo_papanicolau: new Date(),
+    fecha_ultimo_papanicolau: '',
     resultado_ultimo_papanicolau: '',
-    fecha_ultima_mastografia: new Date(),
+    fecha_ultima_mastografia: '',
     resultado_ultima_mastografia: '',
-    fecha_ultimo_ultrasonido: new Date(),
+    fecha_ultimo_ultrasonido: '',
     resultado_ultimo_ultrasonido: '',
-    fecha_ultima_biopsia: new Date(),
+    fecha_ultima_biopsia: '',
     resultado_ultima_biopsia: '',
     observaciones: '',
-    created_at: new Date(),
-    updated_at: new Date()
+    created_at: '',
+    updated_at: ''
   };   
   
 
@@ -67,6 +68,7 @@ constructor(private router: Router,
     private fb: FormBuilder, 
     private componentsTextService : ComponentsTextService,
     private auth: AuthService,
+    private location: Location,
     private route: ActivatedRoute ) {
     this.authService = auth;
    }
@@ -106,7 +108,7 @@ initForm(): void {
     fecha_ultimo_ultrasonido: new FormControl(this.formatDate(this.currentObs.fecha_ultimo_ultrasonido)),
     resultado_ultimo_ultrasonido: new FormControl(this.currentObs.resultado_ultimo_ultrasonido),
     fecha_ultima_biopsia: new FormControl(this.formatDate(this.currentObs.fecha_ultima_biopsia)),
-    resultado_ultima_biopsia: new FormControl(this.formatDate(this.currentObs.resultado_ultima_biopsia)),
+    resultado_ultima_biopsia: new FormControl(this.currentObs.resultado_ultima_biopsia),
     observaciones: new FormControl(this.currentObs.observaciones)
     //created_at: new FormControl(this.currentObs.created_at),
     //updated_at: new FormControl(this.currentObs.updated_at)
@@ -128,6 +130,11 @@ initForm(): void {
  onSubmit(): void {
 
  }
+
+clickCancel(){
+     this.location.back();
+}
+
 
 
 async safeCallComponents(arraySignal: WritableSignal<ComponentsText[]>, id: string) {
