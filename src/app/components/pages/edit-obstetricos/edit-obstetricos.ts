@@ -27,6 +27,7 @@ authService: any;
   curUser!: User;
   userId =  "";
   isLoading = false;
+    id = "";
 
   componentText1 = signal<ComponentsText[]>([]);
   componentText2 = signal<ComponentsText[]>([]);
@@ -78,7 +79,8 @@ constructor(private router: Router,
   ngOnInit(): void {
     this.initForm();
     this.userId = this.auth.getUserId() ?? "0";
-     const id = this.route.snapshot.paramMap.get('id') ?? "";
+     //const id = this.route.snapshot.paramMap.get('id') ?? "";
+      this.id = this.route.snapshot.paramMap.get('id') ?? "";
 
      this.safeCallComponents(this.componentText1,"19");
      this.safeCallComponents(this.componentText2,"20");
@@ -128,6 +130,11 @@ initForm(): void {
   }
 
  onSubmit(): void {
+  const datosObtreticos:  Obstretico = this.obsForm.value;
+   this.isLoading = true;
+      datosObtreticos.id = Number(this.obsForm.get('id')?.value) || 0;
+      datosObtreticos.id_paciente = Number(this.id);
+console.log(datosObtreticos);
 
  }
 
